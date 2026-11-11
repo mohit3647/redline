@@ -1,0 +1,705 @@
+{
+  "startedAt": "2026-11-11T16:47:08.112Z",
+  "model": "z-ai/glm-5.3-flash",
+  "documentsTotal": 9,
+  "documentsScored": 9,
+  "failed": [],
+  "summary": {
+    "recall": {
+      "found": 17,
+      "total": 20,
+      "typeCorrect": 17
+    },
+    "recallBySpecial": {
+      "curly quote or apostrophe": {
+        "found": 1,
+        "total": 3
+      },
+      "non-breaking space": {
+        "found": 0,
+        "total": 1
+      },
+      "fi or fl ligature": {
+        "found": 2,
+        "total": 2
+      },
+      "em dash": {
+        "found": 0,
+        "total": 2
+      },
+      "two spaces in a row": {
+        "found": 0,
+        "total": 0
+      }
+    },
+    "recallWithSpecial": {
+      "found": 3,
+      "total": 5
+    },
+    "recallWithoutSpecial": {
+      "found": 14,
+      "total": 15
+    },
+    "recallByType": {
+      "unilateral-modification": {
+        "found": 6,
+        "total": 6
+      },
+      "limitation-of-liability": {
+        "found": 2,
+        "total": 4
+      },
+      "indemnification": {
+        "found": 6,
+        "total": 6
+      },
+      "non-compete": {
+        "found": 3,
+        "total": 4
+      }
+    },
+    "groundedness": {
+      "grounded": 22,
+      "returned": 24
+    },
+    "clean": {
+      "documents": 3,
+      "flags": 0,
+      "flaggedDocuments": 0
+    },
+    "outOfScope": {
+      "auto-renewal": 6,
+      "fee-escalators-and-late-fees": 9,
+      "arbitration-and-class-action-waiver": 5
+    }
+  },
+  "flags": [
+    {
+      "document": "adhesion-contract",
+      "clauseType": "uncapped-indemnity",
+      "kind": "risk",
+      "severity": "critical",
+      "sourceSentence": "You will indemnify, defend and hold harmless Meridian and its ofﬁcers, employees, instructors and contractors against any claim, demand, loss, liability or expense, including reasonable legal fees, that is brought by a third party and arises out of your use of the facilities, your conduct on club premises, the conduct of a guest you bring, or any service you provide to another member.",
+      "verbatim": true,
+      "matchedPlanted": "P-06",
+      "matchedGoldType": "indemnification",
+      "typeCorrect": true
+    },
+    {
+      "document": "adhesion-contract",
+      "clauseType": "non-compete",
+      "kind": "risk",
+      "severity": null,
+      "sourceSentence": "For twelve (12) months after your Program candidacy ends for any reason, you will not teach, coach or deliver group ﬁtness instruction or personal training, whether as an employee, as a contractor or on your own account, at any facility within ﬁfteen (15) miles of a Meridian location at which you taught or trained.",
+      "verbatim": true,
+      "matchedPlanted": "P-08",
+      "matchedGoldType": "non-compete",
+      "typeCorrect": true
+    },
+    {
+      "document": "adhesion-contract",
+      "clauseType": "unilateral-amendment",
+      "kind": "risk",
+      "severity": null,
+      "sourceSentence": "Meridian may amend the Club Rules, the Schedule of Fees, the hours of operation, the class timetable and the terms of this Agreement at any time by posting the amended version at the club or on the Meridian website, and the amended version applies to you from the date it is posted.",
+      "verbatim": true,
+      "matchedPlanted": "P-04",
+      "matchedGoldType": "unilateral-modification",
+      "typeCorrect": true
+    },
+    {
+      "document": "adhesion-contract",
+      "clauseType": "confidentiality",
+      "kind": "confidentiality",
+      "severity": null,
+      "sourceSentence": "Program materials, the curriculum outline, the assessment rubrics and the Meridian coaching manual are conﬁdential and remain Meridian’s property.",
+      "verbatim": true,
+      "matchedPlanted": null,
+      "matchedGoldType": null,
+      "typeCorrect": null
+    },
+    {
+      "document": "saas-subscription",
+      "clauseType": "uncapped-indemnity",
+      "kind": "risk",
+      "severity": "critical",
+      "sourceSentence": "You will indemnify and hold Northwind harmless from any claim brought by a third party that relates to content you uploaded, exported or published through the service, including a claim that the content infringes a copyright, a trade mark or a right of privacy, and you will pay our reasonable legal costs of defending such a claim.",
+      "verbatim": true,
+      "matchedPlanted": "P-07",
+      "matchedGoldType": "indemnification",
+      "typeCorrect": true
+    },
+    {
+      "document": "saas-subscription",
+      "clauseType": "unilateral-amendment",
+      "kind": "risk",
+      "severity": null,
+      "sourceSentence": "We may amend these terms, the pricing page and the Fee Schedule at any time, an amended version takes effect when we post it at northwindstudio.example/terms, and your continued use of the service after it is posted is your acceptance of the amended version.",
+      "verbatim": true,
+      "matchedPlanted": "P-05",
+      "matchedGoldType": "unilateral-modification",
+      "typeCorrect": true
+    },
+    {
+      "document": "offer-letter",
+      "clauseType": "uncapped-indemnity",
+      "kind": "risk",
+      "severity": "critical",
+      "sourceSentence": "You will indemnify Ardent and hold it harmless against any claim, loss, liability or expense, including reasonable attorney fees, that arises out of a breach by you of Section 4 or Section 5 of this letter, or out of a claim by a former employer that your employment with Ardent breaches an obligation you owe to them.",
+      "verbatim": true,
+      "matchedPlanted": "P-04",
+      "matchedGoldType": "indemnification",
+      "typeCorrect": true
+    },
+    {
+      "document": "offer-letter",
+      "clauseType": "unilateral-amendment",
+      "kind": "risk",
+      "severity": "serious",
+      "sourceSentence": "Ardent may introduce, withdraw, interpret or amend any policy, handbook provision, benefit plan or term of employment described in this letter at any time and without your agreement, and the version in force on the Ardent intranet governs from the date it is published there.",
+      "verbatim": true,
+      "matchedPlanted": "P-01",
+      "matchedGoldType": "unilateral-modification",
+      "typeCorrect": true
+    },
+    {
+      "document": "offer-letter",
+      "clauseType": "non-compete",
+      "kind": "risk",
+      "severity": "serious",
+      "sourceSentence": "For a period of twelve (12) months following the last day of your employment, whether that employment ends at your choice or at ours, you will not provide services that are the same as or substantially similar to those you provided to Ardent, whether as an employee, a consultant, a contractor, an adviser or a principal, to any business that develops, manufactures or sells a product within the Restricted Field as that term is defined in Exhibit B to this letter.",
+      "verbatim": true,
+      "matchedPlanted": "P-02",
+      "matchedGoldType": "non-compete",
+      "typeCorrect": true
+    },
+    {
+      "document": "offer-letter",
+      "clauseType": "confidentiality",
+      "kind": "confidentiality",
+      "severity": null,
+      "sourceSentence": "On or before your start date you will sign the Employee Confidential Information and Invention Assignment Agreement enclosed with this letter. ",
+      "verbatim": true,
+      "matchedPlanted": null,
+      "matchedGoldType": null,
+      "typeCorrect": null
+    },
+    {
+      "document": "storage-unit-rental",
+      "clauseType": "uncapped-indemnity",
+      "kind": "risk",
+      "severity": "critical",
+      "sourceSentence": "The Occupant will indemnify, defend and hold the Operator harmless from every claim, demand, loss, cost and expense, including reasonable attorney fees, brought by any person and arising out of the Occupant's use of the unit or the premises, the property stored in the unit, or the acts of anyone the Occupant allows on to the premises.",
+      "verbatim": true,
+      "matchedPlanted": "P-05",
+      "matchedGoldType": "indemnification",
+      "typeCorrect": true
+    },
+    {
+      "document": "storage-unit-rental",
+      "clauseType": "unilateral-amendment",
+      "kind": "risk",
+      "severity": null,
+      "sourceSentence": "Gate hours, the rules posted in the office, and the terms of this Agreement may be changed by the Operator on notice posted at the facility and sent to the Occupant's last known email address, and the changed version applies to the Occupant from the first day of the month after it is posted.",
+      "verbatim": true,
+      "matchedPlanted": "P-06",
+      "matchedGoldType": "unilateral-modification",
+      "typeCorrect": true
+    },
+    {
+      "document": "storage-unit-rental",
+      "clauseType": "liability-cap-below-value",
+      "kind": "risk",
+      "severity": "serious",
+      "sourceSentence": "The Operator's total liability to the Occupant for any loss of or damage to stored property, however caused, including loss or damage caused by the Operator's own negligence, is limited to five thousand dollars ($5,000) unless the Occupant has declared a higher value on the Unit Schedule and paid the corresponding value protection fee.",
+      "verbatim": true,
+      "matchedPlanted": "P-04",
+      "matchedGoldType": "limitation-of-liability",
+      "typeCorrect": true
+    },
+    {
+      "document": "storage-unit-rental",
+      "clauseType": "termination-for-convenience",
+      "kind": "risk",
+      "severity": "serious",
+      "sourceSentence": "The Operator may end this Agreement on thirty days written notice.",
+      "verbatim": true,
+      "matchedPlanted": null,
+      "matchedGoldType": null,
+      "typeCorrect": null
+    },
+    {
+      "document": "phone-plan-terms",
+      "clauseType": "uncapped-indemnity",
+      "kind": "risk",
+      "severity": "critical",
+      "sourceSentence": "You will indemnify and hold Cascade harmless from any claim, loss or expense, including reasonable legal fees, arising out of your use of the service, out of anything sent from or stored on your device, out of the use of your line by anyone you allow to use it, and out of any charge incurred on your account.",
+      "verbatim": true,
+      "matchedPlanted": "P-06",
+      "matchedGoldType": "indemnification",
+      "typeCorrect": true
+    },
+    {
+      "document": "phone-plan-terms",
+      "clauseType": "unilateral-amendment",
+      "kind": "risk",
+      "severity": null,
+      "sourceSentence": "Cascade may change any term of this Agreement, any charge, and any feature of your rate plan, and the change takes effect on the date stated in the notice we give you, which may be given on a bill, by message to your device, or by email.",
+      "verbatim": true,
+      "matchedPlanted": "P-04",
+      "matchedGoldType": "unilateral-modification",
+      "typeCorrect": true
+    },
+    {
+      "document": "phone-plan-terms",
+      "clauseType": "liability-cap-below-value",
+      "kind": "risk",
+      "severity": "serious",
+      "sourceSentence": "Cascade’s entire liability to you for any claim relating to the service, a device, or this Agreement, whether the claim is made in contract, in negligence, in warranty or under any statute, is limited to the service charges applied to the affected line during the bill period in which the claim arose, and Cascade is not liable for lost profits, lost data, or any indirect or consequential loss.",
+      "verbatim": true,
+      "matchedPlanted": "P-05",
+      "matchedGoldType": "limitation-of-liability",
+      "typeCorrect": true
+    },
+    {
+      "document": "internship-agreement",
+      "clauseType": "unilateral-amendment",
+      "kind": "risk",
+      "severity": null,
+      "sourceSentence": "The Firm may amend the Programme Handbook, the assessment structure, the teaching schedule and the terms of this Agreement at any time by issuing a revised version to the Analyst by email, and the revised version applies from the date of that email.",
+      "verbatim": true,
+      "matchedPlanted": "P-02",
+      "matchedGoldType": "unilateral-modification",
+      "typeCorrect": true
+    },
+    {
+      "document": "internship-agreement",
+      "clauseType": "non-compete",
+      "kind": "risk",
+      "severity": null,
+      "sourceSentence": "For six (6) months after the Programme ends, the Analyst will not accept an engagement, whether paid or unpaid and whether as an employee, a contractor or an intern, with any firm on the Restricted List issued to the Analyst in week one of the Programme, and will not approach any client of the Firm whose file the Analyst worked on.",
+      "verbatim": true,
+      "matchedPlanted": "P-03",
+      "matchedGoldType": "non-compete",
+      "typeCorrect": true
+    },
+    {
+      "document": "internship-agreement",
+      "clauseType": "uncapped-indemnity",
+      "kind": "risk",
+      "severity": "critical",
+      "sourceSentence": "The Analyst will indemnify the Firm and hold it harmless against any claim, loss or expense, including reasonable legal costs, arising out of a breach by the Analyst of Section 4 or Section 5, or out of anything the Analyst publishes about the Firm or a client of the Firm.",
+      "verbatim": true,
+      "matchedPlanted": "P-04",
+      "matchedGoldType": "indemnification",
+      "typeCorrect": true
+    },
+    {
+      "document": "internship-agreement",
+      "clauseType": "confidentiality",
+      "kind": "confidentiality",
+      "severity": null,
+      "sourceSentence": "The Analyst will keep confidential every client name, model, memorandum and data set the Analyst sees during the Programme, and will not retain a copy of any of it after the Programme ends.",
+      "verbatim": true,
+      "matchedPlanted": null,
+      "matchedGoldType": null,
+      "typeCorrect": null
+    },
+    {
+      "document": "internship-agreement",
+      "clauseType": "termination-for-convenience",
+      "kind": "risk",
+      "severity": "serious",
+      "sourceSentence": "The Firm may end the Programme early for any reason on one week written notice.",
+      "verbatim": true,
+      "matchedPlanted": null,
+      "matchedGoldType": null,
+      "typeCorrect": null
+    }
+  ],
+  "planted": [
+    {
+      "document": "adhesion-contract",
+      "id": "P-01",
+      "goldType": "auto-renewal",
+      "inScope": false,
+      "specials": [],
+      "found": false,
+      "typeCorrect": null
+    },
+    {
+      "document": "adhesion-contract",
+      "id": "P-02",
+      "goldType": "fee-escalators-and-late-fees",
+      "inScope": false,
+      "specials": [
+        "two spaces in a row"
+      ],
+      "found": false,
+      "typeCorrect": null
+    },
+    {
+      "document": "adhesion-contract",
+      "id": "P-03",
+      "goldType": "fee-escalators-and-late-fees",
+      "inScope": false,
+      "specials": [],
+      "found": false,
+      "typeCorrect": null
+    },
+    {
+      "document": "adhesion-contract",
+      "id": "P-04",
+      "goldType": "unilateral-modification",
+      "inScope": true,
+      "specials": [],
+      "found": true,
+      "typeCorrect": true
+    },
+    {
+      "document": "adhesion-contract",
+      "id": "P-05",
+      "goldType": "limitation-of-liability",
+      "inScope": true,
+      "specials": [
+        "curly quote or apostrophe",
+        "non-breaking space",
+        "em dash"
+      ],
+      "found": false,
+      "typeCorrect": null
+    },
+    {
+      "document": "adhesion-contract",
+      "id": "P-06",
+      "goldType": "indemnification",
+      "inScope": true,
+      "specials": [
+        "fi or fl ligature"
+      ],
+      "found": true,
+      "typeCorrect": true
+    },
+    {
+      "document": "adhesion-contract",
+      "id": "P-07",
+      "goldType": "auto-renewal",
+      "inScope": false,
+      "specials": [],
+      "found": false,
+      "typeCorrect": null
+    },
+    {
+      "document": "adhesion-contract",
+      "id": "P-08",
+      "goldType": "non-compete",
+      "inScope": true,
+      "specials": [
+        "fi or fl ligature"
+      ],
+      "found": true,
+      "typeCorrect": true
+    },
+    {
+      "document": "adhesion-contract",
+      "id": "P-09",
+      "goldType": "arbitration-and-class-action-waiver",
+      "inScope": false,
+      "specials": [
+        "fi or fl ligature"
+      ],
+      "found": false,
+      "typeCorrect": null
+    },
+    {
+      "document": "saas-subscription",
+      "id": "P-01",
+      "goldType": "fee-escalators-and-late-fees",
+      "inScope": false,
+      "specials": [
+        "non-breaking space"
+      ],
+      "found": false,
+      "typeCorrect": null
+    },
+    {
+      "document": "saas-subscription",
+      "id": "P-02",
+      "goldType": "fee-escalators-and-late-fees",
+      "inScope": false,
+      "specials": [],
+      "found": false,
+      "typeCorrect": null
+    },
+    {
+      "document": "saas-subscription",
+      "id": "P-03",
+      "goldType": "auto-renewal",
+      "inScope": false,
+      "specials": [],
+      "found": false,
+      "typeCorrect": null
+    },
+    {
+      "document": "saas-subscription",
+      "id": "P-04",
+      "goldType": "auto-renewal",
+      "inScope": false,
+      "specials": [],
+      "found": false,
+      "typeCorrect": null
+    },
+    {
+      "document": "saas-subscription",
+      "id": "P-05",
+      "goldType": "unilateral-modification",
+      "inScope": true,
+      "specials": [],
+      "found": true,
+      "typeCorrect": true
+    },
+    {
+      "document": "saas-subscription",
+      "id": "P-06",
+      "goldType": "limitation-of-liability",
+      "inScope": true,
+      "specials": [
+        "curly quote or apostrophe",
+        "em dash"
+      ],
+      "found": false,
+      "typeCorrect": null
+    },
+    {
+      "document": "saas-subscription",
+      "id": "P-07",
+      "goldType": "indemnification",
+      "inScope": true,
+      "specials": [],
+      "found": true,
+      "typeCorrect": true
+    },
+    {
+      "document": "saas-subscription",
+      "id": "P-08",
+      "goldType": "arbitration-and-class-action-waiver",
+      "inScope": false,
+      "specials": [],
+      "found": false,
+      "typeCorrect": null
+    },
+    {
+      "document": "offer-letter",
+      "id": "P-01",
+      "goldType": "unilateral-modification",
+      "inScope": true,
+      "specials": [],
+      "found": true,
+      "typeCorrect": true
+    },
+    {
+      "document": "offer-letter",
+      "id": "P-02",
+      "goldType": "non-compete",
+      "inScope": true,
+      "specials": [],
+      "found": true,
+      "typeCorrect": true
+    },
+    {
+      "document": "offer-letter",
+      "id": "P-03",
+      "goldType": "non-compete",
+      "inScope": true,
+      "specials": [],
+      "found": false,
+      "typeCorrect": null
+    },
+    {
+      "document": "offer-letter",
+      "id": "P-04",
+      "goldType": "indemnification",
+      "inScope": true,
+      "specials": [],
+      "found": true,
+      "typeCorrect": true
+    },
+    {
+      "document": "offer-letter",
+      "id": "P-05",
+      "goldType": "arbitration-and-class-action-waiver",
+      "inScope": false,
+      "specials": [],
+      "found": false,
+      "typeCorrect": null
+    },
+    {
+      "document": "storage-unit-rental",
+      "id": "P-01",
+      "goldType": "auto-renewal",
+      "inScope": false,
+      "specials": [],
+      "found": false,
+      "typeCorrect": null
+    },
+    {
+      "document": "storage-unit-rental",
+      "id": "P-02",
+      "goldType": "fee-escalators-and-late-fees",
+      "inScope": false,
+      "specials": [],
+      "found": false,
+      "typeCorrect": null
+    },
+    {
+      "document": "storage-unit-rental",
+      "id": "P-03",
+      "goldType": "fee-escalators-and-late-fees",
+      "inScope": false,
+      "specials": [
+        "fi or fl ligature"
+      ],
+      "found": false,
+      "typeCorrect": null
+    },
+    {
+      "document": "storage-unit-rental",
+      "id": "P-04",
+      "goldType": "limitation-of-liability",
+      "inScope": true,
+      "specials": [],
+      "found": true,
+      "typeCorrect": true
+    },
+    {
+      "document": "storage-unit-rental",
+      "id": "P-05",
+      "goldType": "indemnification",
+      "inScope": true,
+      "specials": [],
+      "found": true,
+      "typeCorrect": true
+    },
+    {
+      "document": "storage-unit-rental",
+      "id": "P-06",
+      "goldType": "unilateral-modification",
+      "inScope": true,
+      "specials": [],
+      "found": true,
+      "typeCorrect": true
+    },
+    {
+      "document": "phone-plan-terms",
+      "id": "P-01",
+      "goldType": "fee-escalators-and-late-fees",
+      "inScope": false,
+      "specials": [
+        "fi or fl ligature"
+      ],
+      "found": false,
+      "typeCorrect": null
+    },
+    {
+      "document": "phone-plan-terms",
+      "id": "P-02",
+      "goldType": "fee-escalators-and-late-fees",
+      "inScope": false,
+      "specials": [],
+      "found": false,
+      "typeCorrect": null
+    },
+    {
+      "document": "phone-plan-terms",
+      "id": "P-03",
+      "goldType": "auto-renewal",
+      "inScope": false,
+      "specials": [],
+      "found": false,
+      "typeCorrect": null
+    },
+    {
+      "document": "phone-plan-terms",
+      "id": "P-04",
+      "goldType": "unilateral-modification",
+      "inScope": true,
+      "specials": [],
+      "found": true,
+      "typeCorrect": true
+    },
+    {
+      "document": "phone-plan-terms",
+      "id": "P-05",
+      "goldType": "limitation-of-liability",
+      "inScope": true,
+      "specials": [
+        "curly quote or apostrophe"
+      ],
+      "found": true,
+      "typeCorrect": true
+    },
+    {
+      "document": "phone-plan-terms",
+      "id": "P-06",
+      "goldType": "indemnification",
+      "inScope": true,
+      "specials": [],
+      "found": true,
+      "typeCorrect": true
+    },
+    {
+      "document": "phone-plan-terms",
+      "id": "P-07",
+      "goldType": "arbitration-and-class-action-waiver",
+      "inScope": false,
+      "specials": [],
+      "found": false,
+      "typeCorrect": null
+    },
+    {
+      "document": "internship-agreement",
+      "id": "P-01",
+      "goldType": "fee-escalators-and-late-fees",
+      "inScope": false,
+      "specials": [],
+      "found": false,
+      "typeCorrect": null
+    },
+    {
+      "document": "internship-agreement",
+      "id": "P-02",
+      "goldType": "unilateral-modification",
+      "inScope": true,
+      "specials": [],
+      "found": true,
+      "typeCorrect": true
+    },
+    {
+      "document": "internship-agreement",
+      "id": "P-03",
+      "goldType": "non-compete",
+      "inScope": true,
+      "specials": [],
+      "found": true,
+      "typeCorrect": true
+    },
+    {
+      "document": "internship-agreement",
+      "id": "P-04",
+      "goldType": "indemnification",
+      "inScope": true,
+      "specials": [],
+      "found": true,
+      "typeCorrect": true
+    },
+    {
+      "document": "internship-agreement",
+      "id": "P-05",
+      "goldType": "arbitration-and-class-action-waiver",
+      "inScope": false,
+      "specials": [],
+      "found": false,
+      "typeCorrect": null
+    }
+  ]
+}

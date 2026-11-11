@@ -1,0 +1,47 @@
+Redline eval run 2026-11-11T16:47:08.112Z
+Model: z-ai/glm-5.3-flash  Documents: 9
+A model wrote this gold set. Every number below is an upper bound, not a promise to a reader.
+
+adhesion-contract: 4 flags, in-scope planted found 3/4, dropped 1
+clean-document: 0 flags, in-scope planted found 0/0 (benign)
+saas-subscription: 2 flags, in-scope planted found 2/3, dropped 2
+offer-letter: 4 flags, in-scope planted found 3/4
+storage-unit-rental: 4 flags, in-scope planted found 3/3
+phone-plan-terms: 3 flags, in-scope planted found 3/3
+internship-agreement: 5 flags, in-scope planted found 3/3
+library-volunteer-agreement: 0 flags, in-scope planted found 0/0 (benign)
+swim-lesson-registration: 0 flags, in-scope planted found 0/0 (benign)
+
+Documents scored: 9/9. Left out because the model call failed: 0.
+
+RECALL (planted clauses of the types this product flags)
+  found:          17/20 (85.0%)
+  named the right type, of those found: 17/17 (100.0%)
+  unilateral-modification: 6/6 (100.0%)
+  limitation-of-liability: 2/4 (50.0%)
+  indemnification: 6/6 (100.0%)
+  non-compete: 3/4 (75.0%)
+  split by what the planted sentence carries:
+    with at least one special character: 3/5 (60.0%)
+    with none:                           14/15 (93.3%)
+    curly quote or apostrophe: 1/3 (33.3%)
+    non-breaking space: 0/1 (0.0%)
+    fi or fl ligature: 2/2 (100.0%)
+    em dash: 0/2 (0.0%)
+    two spaces in a row: 0/0 (n/a)
+
+OUT OF SCOPE (never counted as misses)
+  arbitration-and-class-action-waiver: 5 planted in scored documents. PRD §5 sends mandatory arbitration and class-action waivers to the cleared list, never the flag list.
+  auto-renewal: 6 planted in scored documents. PRD §5 does not name auto-renewal anywhere, so the product does not flag it.
+  fee-escalators-and-late-fees: 9 planted in scored documents. PRD §5 sends payment terms to the cleared list; the product has no flag type for fee escalators or late charges.
+
+GROUNDEDNESS (returned flags whose quote is in the document character for character)
+  22/24 (91.7%)
+
+CLEAN DOCUMENTS (flags returned on documents that should come back clean)
+  0 flags across 3 clean documents; 0/3 had at least one flag
+  clean-document: 0 flag(s)
+  library-volunteer-agreement: 0 flag(s)
+  swim-lesson-registration: 0 flag(s)
+
+Flags that overlapped no planted clause (all documents): 5

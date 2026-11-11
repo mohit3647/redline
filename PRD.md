@@ -170,6 +170,31 @@ Criterion 9 is the one most likely to be quietly failed, because a counter-offer
 that is legally sound and socially unsendable still scores well on every other
 line here.
 
+## How we measure it
+
+`npm run eval` runs nine documents with known planted clauses through the same pipeline
+`npm run smoke` uses, and prints three numbers. Each is printed as a count over a count and
+as a percentage, and each run is saved under `eval-runs/`.
+
+- **Recall.** Planted clauses found, out of the planted clauses of the types this PRD says
+  the product flags (§5). A planted clause counts as found when a flag quotes a sentence
+  that overlaps it. Whether that flag also named the right type is reported separately.
+  Clause types this product leaves out (arbitration, payment and late-fee terms,
+  auto-renewal) are listed as out of scope and are never counted as misses.
+- **Groundedness.** Flags whose quoted sentence appears in the document character for
+  character, out of all flags the model returned, including any the pipeline then dropped.
+- **Clean documents.** How many flags come back on the documents that should come back
+  clean.
+- **The limit.** A model wrote the gold set, and it was not written for freelance
+  agreements. These numbers are an upper bound. They say which clause types the analysis is
+  weak on. They are never a promise to a reader, and no figure from a run belongs in copy a
+  reader sees.
+
+This is a different measure from the 30-document lawyer-labelled benchmark in criteria 5 to
+8. That benchmark is still unbuilt (`.scratch/pre-build-validation/issues/03`). The eval
+stands in for it as a regression check and does not replace it. Details and the clause-type
+mapping are in `eval/README.md`.
+
 ---
 
 ## 5. My red lines — what gets flagged, how severely, and why
