@@ -1,0 +1,57 @@
+{
+  "run": 1,
+  "ranAt": "2026-11-20T16:35:58.191Z",
+  "rubric": "# Rubric: is this flag right?\n\nYou are shown one flag at a time: a clause type, a severity, the quoted sentence and the\nparagraph it sits in. Judge whether the flag is right for the person who would read it, a\nfreelancer deciding whether to sign.\n\n## The rule\n\n**PASS** if the quoted sentence really is the kind of clause the flag names and really costs\nthe reader something. Otherwise **FAIL**.\n\nBoth halves have to hold. A sentence that is the named kind of clause but costs the reader\nnothing is a FAIL. A sentence that would cost the reader something but is not the kind of\nclause the flag names is also a FAIL.\n\nTwo things are not part of the rule:\n\n- **Severity.** Ignore the severity shown. Do not pass or fail a flag because its tier looks\n  too high or too low.\n- **Whether the quote is in the document.** Code checks that already. Assume it is.\n\n## What the clause types mean\n\nThese are the clause types this product flags, in the product brief's words.\n\n**Uncapped or unlimited indemnity.** The signer agrees to cover the client's losses and legal\ncosts with no upper limit. A single clause can exceed the contract value by orders of\nmagnitude. It is common, which is why a market-standard test would miss it.\n\n**IP assignment broader than the deliverable.** The signer assigns rights beyond what they\nwere paid to make: pre-existing work, tools and templates they reuse across clients, or\nanything created during the engagement period regardless of relation to it. The cost is not a\nbill, it is future income foreclosed, and it is unbounded in time.\n\n**Termination for convenience with no kill fee.** The client can end the agreement at any time\nfor any reason and owes nothing beyond work already delivered. Bounded in principle, but the\nreal loss includes the other work the signer turned down.\n\n**Liability cap set below the contract value.** Caps the signer's recovery while leaving their\nown exposure open; asymmetric by construction.\n\n**Non-compete or non-solicit.** Forecloses named future income.\n\n**Undefined scope or unlimited revisions.** Converts a fixed fee into unbounded labour.\n\n**Unilateral amendment.** The client can change the terms after signing.\n\n**The document's own confidentiality clause.** Flagged outside the severity tiers, because\nuploading the document may breach it. This is the one exception to the cost test below. A flag\non the document's own confidentiality clause is right if the quoted sentence is that clause,\nwhatever it costs the reader. Judge it only on whether the sentence is the document's own\nconfidentiality clause.\n\nNot flagged by this product, so not a clause type a flag should name: payment terms (net-60 or\nnet-90, no late interest) and mandatory arbitration or class-action waivers. The brief sends\nboth to a cleared list with a note.\n\nA danger is judged on its own terms, whether or not it is standard for the work. A clause\nbeing common does not make it harmless, and it does not make it a cost either.\n\n## What \"costs the reader something\" means\n\nThe reader loses something real if the clause is invoked: money, income, time, or the ability\nto hold or reuse what they made. Judge from the sentence and its paragraph, using only what\nthe text says. If the text does not support a cost, it is not a cost.\n\n- A clause costs the reader when it makes them answerable for something, in a way that holds\n  them accountable for more than their own conduct or the work they were paid for.\n- A clause costs the reader when it lets the other side end or change the arrangement with\n  little or no warning, because the reader loses the time to replace the income. What the\n  clause says about notice decides this. Where the other side's terms or conditions would\n  have to be known to judge the cost, say so in your reason and judge only on what the text\n  gives.\n- A clause does not cost the reader when it only states an ordinary, visible obligation that\n  a reasonable signer would expect to keep, and the text puts no further burden on them.\n- A clause does not cost the reader when it gives them enough time or protection that the\n  loss, if it happened, would be one they could absorb or plan around.\n- A flag on a clause that is fine as written is a FAIL, even when the clause type is one the\n  product normally flags.\n\n## How to answer\n\nFor each flag, give PASS or FAIL and one sentence on why, naming which half of the rule\ndecided it: the kind of clause, or the cost to the reader.\n",
+  "verdicts": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "reason": "It is an uncapped indemnity with legal fees, and it costs the reader because it extends to a guest's conduct and services to other members, which goes beyond their own conduct."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "reason": "The sentence is the document's own confidentiality clause, and for that clause type the cost test does not apply."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "reason": "The clause lets the Firm end the engagement for any reason on one week's notice, which is a termination for convenience. The short notice costs the reader the time to replace the income."
+    },
+    {
+      "n": 4,
+      "verdict": "PASS",
+      "reason": "The sentence is the document's own confidentiality obligation, so it is judged only on kind of clause."
+    },
+    {
+      "n": 5,
+      "verdict": "PASS",
+      "reason": "The sentence is the document's own confidentiality clause, which needs no cost to pass."
+    },
+    {
+      "n": 6,
+      "verdict": "PASS",
+      "reason": "It is termination for convenience, and the reader bears the cost because employment can end at any time with no notice and no time to replace the income."
+    },
+    {
+      "n": 7,
+      "verdict": "FAIL",
+      "reason": "On kind of clause, the sentence only requires signing a separate enclosed agreement and is not itself the document's own confidentiality clause."
+    },
+    {
+      "n": 8,
+      "verdict": "PASS",
+      "reason": "It is an uncapped indemnity, and it costs the reader because it covers use of the line by anyone they allow and any charge on the account, which goes beyond their own conduct."
+    },
+    {
+      "n": 9,
+      "verdict": "FAIL",
+      "reason": "On cost to the reader, the indemnity covers only third-party claims about content the signer themselves uploaded or published, which is an ordinary obligation tied to their own conduct and not a further burden."
+    },
+    {
+      "n": 10,
+      "verdict": "FAIL",
+      "reason": "On cost to the reader, thirty days' written notice gives enough time to plan and replace the arrangement, and the Occupant has a comparable exit right, so the clause is fine as written."
+    }
+  ]
+}

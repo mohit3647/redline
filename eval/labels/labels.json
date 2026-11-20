@@ -1,0 +1,95 @@
+{
+  "labels": {
+    "1": {
+      "label": "PASS",
+      "note": "Should hold accountable ",
+      "labelledAt": "2026-11-19T23:23:10.368Z",
+      "history": []
+    },
+    "2": {
+      "label": "PASS",
+      "note": "They should remain Meridians property",
+      "labelledAt": "2026-11-20T16:28:31.576Z",
+      "history": [
+        {
+          "label": "FAIL",
+          "note": "They should remain Meridians property",
+          "labelledAt": "2026-11-20T00:34:17.642Z",
+          "replacedAt": "2026-11-20T16:28:31.576Z"
+        }
+      ]
+    },
+    "3": {
+      "label": "PASS",
+      "note": "It should depend on firm's terms",
+      "labelledAt": "2026-11-20T00:57:28.266Z",
+      "history": []
+    },
+    "4": {
+      "label": "PASS",
+      "note": "Clause looks good and it shouldn't flag",
+      "labelledAt": "2026-11-20T16:28:43.008Z",
+      "history": [
+        {
+          "label": "FAIL",
+          "note": "Clause looks good and it shouldn't flag",
+          "labelledAt": "2026-11-20T01:00:47.270Z",
+          "replacedAt": "2026-11-20T16:28:43.008Z"
+        }
+      ]
+    },
+    "5": {
+      "label": "PASS",
+      "note": "This clause looks good and shouldn't be flagged",
+      "labelledAt": "2026-11-20T16:28:47.441Z",
+      "history": [
+        {
+          "label": "FAIL",
+          "note": "This clause looks good and shouldn't be flagged",
+          "labelledAt": "2026-11-20T01:04:41.708Z",
+          "replacedAt": "2026-11-20T16:28:47.441Z"
+        }
+      ]
+    },
+    "6": {
+      "label": "PASS",
+      "note": "There should be notice",
+      "labelledAt": "2026-11-20T01:05:11.323Z",
+      "history": []
+    },
+    "7": {
+      "label": "PASS",
+      "note": "This looks good",
+      "labelledAt": "2026-11-20T16:28:58.791Z",
+      "history": [
+        {
+          "label": "FAIL",
+          "note": "This looks good",
+          "labelledAt": "2026-11-20T01:05:31.389Z",
+          "replacedAt": "2026-11-20T16:28:58.791Z"
+        }
+      ]
+    },
+    "8": {
+      "label": "PASS",
+      "note": "Should flag this",
+      "labelledAt": "2026-11-20T01:05:48.854Z",
+      "history": []
+    },
+    "9": {
+      "label": "PASS",
+      "note": "Looks god",
+      "labelledAt": "2026-11-20T01:06:01.755Z",
+      "history": []
+    },
+    "10": {
+      "label": "FAIL",
+      "note": "Clause is good",
+      "labelledAt": "2026-11-20T01:06:15.103Z",
+      "history": []
+    }
+  },
+  "reflection": "",
+  "changesOfMind": 4,
+  "updatedAt": "2026-11-20T16:28:58.791Z"
+}

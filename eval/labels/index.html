@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Label ten flags</title>
+<style>
+:root {
+  --bg: #f6f5f2; --panel: #ffffff; --ink: #1d1d1b; --muted: #64635e; --line: #dcdad3;
+  --accent: #2b4a8c; --pass: #1f7a4a; --pass-bg: #e3f3ea; --fail: #a8322a; --fail-bg: #f8e4e1;
+  --mark: #ffe58a; --warn-bg: #fff1d6; --warn-line: #e0b050;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161615; --panel: #212120; --ink: #ecebe6; --muted: #a09e96; --line: #3a3a37;
+    --accent: #8fb0f0; --pass: #6fd09a; --pass-bg: #1b3326; --fail: #f08a80; --fail-bg: #3b1e1b;
+    --mark: #6a5a12; --warn-bg: #3a2f14; --warn-line: #8a6a22;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 820px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 1.35rem; margin: 0 0 4px; }
+.sub { color: var(--muted); margin: 0 0 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 14px; }
+details.card > summary { cursor: pointer; font-weight: 600; }
+details.card[open] > summary { margin-bottom: 10px; }
+.prd { max-height: 55vh; overflow: auto; border-top: 1px solid var(--line); padding-top: 10px; font-size: .93rem; }
+.prd h3, .prd h4, .prd h5 { margin: 1em 0 .3em; }
+.prd table { border-collapse: collapse; width: 100%; margin: .6em 0; font-size: .88rem; }
+.prd th, .prd td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; vertical-align: top; }
+.prd p { margin: .5em 0; }
+.prd ul { padding-left: 1.3em; margin: .4em 0; }
+.rule { border-color: var(--accent); }
+.rule strong { color: var(--accent); }
+.progress { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 14px; }
+.progress .count { font-weight: 600; margin-right: 8px; }
+.chip { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; min-width: 34px; height: 34px; font: inherit; font-size: .9rem; cursor: pointer; }
+.chip.cur { outline: 2px solid var(--accent); outline-offset: 1px; }
+.chip.PASS { background: var(--pass-bg); border-color: var(--pass); }
+.chip.FAIL { background: var(--fail-bg); border-color: var(--fail); }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 12px; }
+.meta div span { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.meta div b { font-weight: 600; }
+.para { white-space: pre-wrap; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; font-size: 1.02rem; overflow-wrap: anywhere; }
+mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 1px 0; }
+.label-row { display: flex; gap: 10px; margin: 16px 0 10px; }
+button { font: inherit; }
+.big { flex: 1; padding: 12px 10px; border-radius: 8px; border: 2px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; font-weight: 700; letter-spacing: .03em; }
+.big.pass:hover, .big.pass.on { border-color: var(--pass); background: var(--pass-bg); color: var(--pass); }
+.big.fail:hover, .big.fail.on { border-color: var(--fail); background: var(--fail-bg); color: var(--fail); }
+label.note { display: block; font-size: .85rem; color: var(--muted); margin-bottom: 4px; }
+textarea { width: 100%; font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; resize: vertical; }
+textarea:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.nav { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; gap: 10px; }
+.nav button, .btn { padding: 8px 14px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 8px; cursor: pointer; }
+.nav button:disabled { opacity: .4; cursor: default; }
+.hint { color: var(--muted); font-size: .82rem; }
+.changed { font-size: .82rem; color: var(--muted); margin-top: 6px; }
+.banner { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; display: none; }
+.banner.show { display: block; }
+.summary-line { font: 600 1.05rem ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--bg); border: 1px dashed var(--line); border-radius: 8px; padding: 10px 12px; margin: 8px 0; }
+.ok { color: var(--pass); font-size: .85rem; }
+.todo { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Label ten flags</h1>
+  <p class="sub">The labels are yours. Nothing on this page suggests one.</p>
+
+  <div class="banner" id="banner" role="alert">
+    <strong>The server has stopped.</strong> Your labels are still kept in this browser, but they are not being saved to <code>eval/labels/labels.json</code>.
+    <div style="margin-top:8px"><button class="btn" id="copyAll" type="button">Copy my labels to the clipboard</button> <span class="ok" id="copyAllMsg"></span></div>
+  </div>
+
+  <details class="card" id="prdPanel">
+    <summary>What good looks like, and which clauses this product flags (PRD.md sections 4 and 5)</summary>
+    <div class="prd" id="prd">Loading…</div>
+  </details>
+
+  <div class="card rule">
+    <strong>The rule.</strong> <b>PASS</b> if the quoted sentence really is the kind of clause the flag names and really costs the reader something. Otherwise <b>FAIL</b>.
+  </div>
+
+  <div class="progress" id="progress" aria-label="Progress"></div>
+
+  <section id="stage"></section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var LS_KEY = "redline-label-flags-v1";
+  var flags = [];
+  var state = { labels: {}, reflection: "", updatedAt: null };
+  var idx = 0;
+  var serverUp = true;
+  var dirty = false;
+  var saveTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, attrs, children) {
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === "class") e.className = attrs[k];
+      else if (k === "text") e.textContent = attrs[k];
+      else e.setAttribute(k, attrs[k]);
+    });
+    (children || []).forEach(function (c) { e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return e;
+  }
+
+  /* ---------- state ---------- */
+  function entry(n) {
+    var k = String(n);
+    if (!state.labels[k]) state.labels[k] = { label: null, note: "", labelledAt: null, history: [] };
+    return state.labels[k];
+  }
+  function changes() {
+    return Object.keys(state.labels).reduce(function (s, k) { return s + (state.labels[k].history || []).length; }, 0);
+  }
+  function labelled() {
+    return flags.filter(function (f) { var e = state.labels[String(f.n)]; return e && e.label; }).length;
+  }
+  function complete() {
+    return flags.length > 0 && flags.every(function (f) {
+      var e = state.labels[String(f.n)];
+      return e && e.label && e.note && e.note.trim();
+    });
+  }
+  function mindText() {
+    var c = changes();
+    return c === 0 ? "did not change my mind" : c === 1 ? "changed my mind once" : c === 2 ? "changed my mind twice" : "changed my mind " + c + " times";
+  }
+  function summaryLine() {
+    var p = 0, f = 0;
+    flags.forEach(function (x) { var e = state.labels[String(x.n)]; if (e && e.label === "PASS") p++; if (e && e.label === "FAIL") f++; });
+    return p + " PASS, " + f + " FAIL, " + mindText();
+  }
+
+  /* ---------- persistence ---------- */
+  function snapshot() {
+    state.updatedAt = new Date().toISOString();
+    return JSON.stringify({
+      labels: state.labels,
+      reflection: state.reflection,
+      changesOfMind: changes(),
+      updatedAt: state.updatedAt
+    });
+  }
+  function saveLocal(json) { try { localStorage.setItem(LS_KEY, json); } catch (e) { /* storage may be blocked */ } }
+  function putServer(json) {
+    return fetch("/api/labels", { method: "PUT", headers: { "Content-Type": "application/json" }, body: json })
+      .then(function (r) { if (!r.ok) throw new Error("save failed"); setServer(true); dirty = false; })
+      .catch(function () { setServer(false); });
+  }
+  function persist(immediate) {
+    var json = snapshot();
+    saveLocal(json);
+    dirty = true;
+    clearTimeout(saveTimer);
+    if (immediate) putServer(json);
+    else saveTimer = setTimeout(function () { putServer(json); }, 350);
+  }
+  function setServer(up) {
+    serverUp = up;
+    $("banner").classList.toggle("show", !up);
+  }
+  function heartbeat() {
+    fetch("/api/ping", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(); var was = serverUp; setServer(true); if (!was || dirty) persist(true); })
+      .catch(function () { setServer(false); });
+  }
+
+  function copyText(text, msgEl) {
+    function done(ok) { if (msgEl) { msgEl.textContent = ok ? "Copied." : "Copy failed. Select the text and copy it by hand."; setTimeout(function () { msgEl.textContent = ""; }, 3000); } }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(); });
+    } else fallback();
+    function fallback() {
+      var t = el("textarea", { style: "position:fixed;left:-9999px;top:0" });
+      t.value = text; document.body.appendChild(t); t.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(t); done(ok);
+    }
+  }
+
+  /* ---------- rendering ---------- */
+  function renderProgress() {
+    var box = $("progress");
+    box.textContent = "";
+    box.appendChild(el("span", { class: "count", text: labelled() + " of " + flags.length + " labelled" }));
+    flags.forEach(function (f, i) {
+      var e = state.labels[String(f.n)];
+      var b = el("button", { type: "button", class: "chip" + (i === idx ? " cur" : "") + (e && e.label ? " " + e.label : ""), "aria-label": "Flag " + f.n + (e && e.label ? ", " + e.label : ", not labelled"), text: String(f.n) });
+      b.addEventListener("click", function () { go(i); });
+      box.appendChild(b);
+    });
+    var d = el("button", { type: "button", class: "chip" + (idx === flags.length ? " cur" : ""), "aria-label": "Summary", text: "End" });
+    d.style.padding = "0 10px";
+    d.addEventListener("click", function () { go(flags.length); });
+    box.appendChild(d);
+  }
+
+  function highlighted(paragraph, sentence) {
+    var box = el("div", { class: "para" });
+    var i = paragraph.indexOf(sentence);
+    if (i < 0) { box.textContent = paragraph; return box; }
+    box.appendChild(document.createTextNode(paragraph.slice(0, i)));
+    box.appendChild(el("mark", { text: sentence }));
+    box.appendChild(document.createTextNode(paragraph.slice(i + sentence.length)));
+    return box;
+  }
+
+  function renderFlag() {
+    var f = flags[idx];
+    var e = entry(f.n);
+    var stage = $("stage");
+    stage.textContent = "";
+    var card = el("div", { class: "card" });
+    card.appendChild(el("div", { class: "meta" }, [
+      el("div", null, [el("span", { text: "Flag" }), el("b", { text: f.n + " of " + flags.length })]),
+      el("div", null, [el("span", { text: "Document" }), el("b", { text: f.document })]),
+      el("div", null, [el("span", { text: "Clause type" }), el("b", { text: f.clauseType })]),
+      el("div", null, [el("span", { text: "Severity" }), el("b", { text: f.severity || "none" })])
+    ]));
+    card.appendChild(highlighted(f.paragraph, f.sourceSentence));
+
+    var row = el("div", { class: "label-row" });
+    var pass = el("button", { type: "button", class: "big pass" + (e.label === "PASS" ? " on" : ""), "aria-pressed": String(e.label === "PASS"), text: "PASS" });
+    var fail = el("button", { type: "button", class: "big fail" + (e.label === "FAIL" ? " on" : ""), "aria-pressed": String(e.label === "FAIL"), text: "FAIL" });
+    pass.addEventListener("click", function () { setLabel(f.n, "PASS"); });
+    fail.addEventListener("click", function () { setLabel(f.n, "FAIL"); });
+    row.appendChild(pass); row.appendChild(fail);
+    card.appendChild(row);
+
+    card.appendChild(el("label", { class: "note", for: "note", text: "Why, in one sentence" }));
+    var ta = el("textarea", { id: "note", rows: "2" });
+    ta.value = e.note || "";
+    ta.addEventListener("input", function () { entry(f.n).note = ta.value; persist(false); renderProgress(); });
+    ta.addEventListener("keydown", function (ev) { if (ev.key === "Escape") ta.blur(); });
+    card.appendChild(ta);
+
+    var h = e.history || [];
+    if (h.length) {
+      var last = h[h.length - 1];
+      card.appendChild(el("div", { class: "changed", text: "Changed " + h.length + (h.length === 1 ? " time" : " times") + ". Before: " + last.label + ", replaced " + new Date(last.replacedAt).toLocaleString() + "." }));
+    }
+
+    var nav = el("div", { class: "nav" });
+    var back = el("button", { type: "button", text: "← Back" });
+    back.disabled = idx === 0;
+    back.addEventListener("click", function () { go(idx - 1); });
+    var next = el("button", { type: "button", text: idx === flags.length - 1 ? "Finish →" : "Next →" });
+    next.addEventListener("click", function () { go(idx + 1); });
+    nav.appendChild(back);
+    nav.appendChild(el("span", { class: "hint", text: "Arrow keys move between flags" }));
+    nav.appendChild(next);
+    card.appendChild(nav);
+    stage.appendChild(card);
+  }
+
+  function renderEnd() {
+    var stage = $("stage");
+    stage.textContent = "";
+    var card = el("div", { class: "card" });
+    card.appendChild(el("h2", { text: "Finish", style: "margin-top:0;font-size:1.1rem" }));
+    var missing = flags.filter(function (f) { var e = state.labels[String(f.n)]; return !(e && e.label && e.note && e.note.trim()); }).map(function (f) { return f.n; });
+
+    card.appendChild(el("label", { class: "note", for: "reflection", text: "What changed in how I judge" }));
+    var ta = el("textarea", { id: "reflection", rows: "4" });
+    ta.value = state.reflection || "";
+    ta.addEventListener("input", function () { state.reflection = ta.value; persist(false); });
+    ta.addEventListener("keydown", function (ev) { if (ev.key === "Escape") ta.blur(); });
+    card.appendChild(ta);
+
+    if (complete()) {
+      card.appendChild(el("p", { text: "All ten have a label and a note. Copy this line into the chat:", style: "margin-bottom:0" }));
+      card.appendChild(el("div", { class: "summary-line", text: summaryLine() }));
+      var msg = el("span", { class: "ok" });
+      var copy = el("button", { type: "button", class: "btn", text: "Copy the line" });
+      copy.addEventListener("click", function () { copyText(summaryLine(), msg); });
+      card.appendChild(copy); card.appendChild(document.createTextNode(" ")); card.appendChild(msg);
+    } else {
+      card.appendChild(el("p", { class: "todo", text: "Still needs a label and a note: flag " + missing.join(", ") + "." }));
+    }
+    var nav = el("div", { class: "nav" });
+    var back = el("button", { type: "button", text: "← Back" });
+    back.addEventListener("click", function () { go(flags.length - 1); });
+    nav.appendChild(back); nav.appendChild(el("span"));
+    card.appendChild(nav);
+    stage.appendChild(card);
+  }
+
+  function render() {
+    renderProgress();
+    if (idx >= flags.length) renderEnd(); else renderFlag();
+  }
+  function go(i) {
+    idx = Math.max(0, Math.min(flags.length, i));
+    try { sessionStorage.setItem(LS_KEY + "-idx", String(idx)); } catch (e) { /* ignore */ }
+    render();
+  }
+  function setLabel(n, label) {
+    var e = entry(n);
+    var now = new Date().toISOString();
+    if (e.label === label) return;
+    if (e.label) e.history.push({ label: e.label, note: e.note, labelledAt: e.labelledAt, replacedAt: now });
+    e.label = label;
+    e.labelledAt = now;
+    persist(true);
+    render();
+  }
+
+  /* ---------- PRD panel: copied word for word, drawn as text nodes only ---------- */
+  function inline(parent, text) {
+    var re = /(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g;
+    var last = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) parent.appendChild(document.createTextNode(text.slice(last, m.index)));
+      var t = m[0];
+      if (t.indexOf("**") === 0) parent.appendChild(el("strong", { text: t.slice(2, -2) }));
+      else if (t.charAt(0) === "*") parent.appendChild(el("em", { text: t.slice(1, -1) }));
+      else if (t.charAt(0) === "`") parent.appendChild(el("code", { text: t.slice(1, -1) }));
+      else {
+        var mm = /\[([^\]]+)\]\(([^)]+)\)/.exec(t);
+        var a = el("a", { text: mm[1], target: "_blank", rel: "noopener noreferrer" });
+        if (/^https?:\/\//.test(mm[2])) a.setAttribute("href", mm[2]);
+        parent.appendChild(a);
+      }
+      last = m.index + t.length;
+    }
+    if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
+  }
+  function renderMarkdown(box, md) {
+    var lines = md.split("\n"), i = 0;
+    while (i < lines.length) {
+      var line = lines[i], m;
+      if (!line.trim() || /^---+$/.test(line.trim())) { i++; continue; }
+      if ((m = /^(#{1,6})\s+(.*)$/.exec(line))) {
+        var lvl = Math.min(5, m[1].length + 1);
+        var h = el("h" + lvl); inline(h, m[2]); box.appendChild(h); i++; continue;
+      }
+      if (line.trim().charAt(0) === "|") {
+        var rows = [];
+        while (i < lines.length && lines[i].trim().charAt(0) === "|") { rows.push(lines[i].trim()); i++; }
+        var table = el("table");
+        rows.forEach(function (r, ri) {
+          var cells = r.replace(/^\|/, "").replace(/\|$/, "").split("|");
+          if (ri === 1 && cells.every(function (c) { return /^\s*:?-+:?\s*$/.test(c); })) return;
+          var tr = el("tr");
+          cells.forEach(function (c) { var cell = el(ri === 0 ? "th" : "td"); inline(cell, c.trim()); tr.appendChild(cell); });
+          table.appendChild(tr);
+        });
+        box.appendChild(table); continue;
+      }
+      if (/^\s*[-*]\s+/.test(line)) {
+        var ul = el("ul");
+        while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
+          var txt = lines[i].replace(/^\s*[-*]\s+/, ""); i++;
+          while (i < lines.length && lines[i].trim() && !/^\s*[-*]\s+/.test(lines[i]) && lines[i].trim().charAt(0) !== "|") { txt += " " + lines[i].trim(); i++; }
+          var li = el("li"); inline(li, txt); ul.appendChild(li);
+        }
+        box.appendChild(ul); continue;
+      }
+      var para = line.trim(); i++;
+      while (i < lines.length && lines[i].trim() && !/^(#{1,6}\s|\s*[-*]\s+|\||---)/.test(lines[i])) { para += " " + lines[i].trim(); i++; }
+      var p = el("p"); inline(p, para); box.appendChild(p);
+    }
+  }
+
+  /* ---------- keys ---------- */
+  document.addEventListener("keydown", function (ev) {
+    var tag = ev.target && ev.target.tagName;
+    if (tag === "TEXTAREA" || tag === "INPUT" || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    if (ev.key === "ArrowRight") { ev.preventDefault(); go(idx + 1); }
+    else if (ev.key === "ArrowLeft") { ev.preventDefault(); go(idx - 1); }
+  });
+
+  /* ---------- start ---------- */
+  function pickNewer(a, b) {
+    if (!a) return b; if (!b) return a;
+    return (a.updatedAt || "") >= (b.updatedAt || "") ? a : b;
+  }
+  function start() {
+    var local = null;
+    try { local = JSON.parse(localStorage.getItem(LS_KEY) || "null"); } catch (e) { local = null; }
+    Promise.all([
+      fetch("/flags.json", { cache: "no-store" }).then(function (r) { return r.json(); }),
+      fetch("/api/labels", { cache: "no-store" }).then(function (r) { return r.json(); }).catch(function () { setServer(false); return undefined; }),
+      fetch("/prd.json", { cache: "no-store" }).then(function (r) { return r.json(); }).catch(function () { return null; })
+    ]).then(function (res) {
+      flags = res[0].flags;
+      var server = res[1];
+      var chosen = pickNewer(server && typeof server === "object" ? server : null, local);
+      if (chosen && chosen.labels) { state.labels = chosen.labels; state.reflection = chosen.reflection || ""; state.updatedAt = chosen.updatedAt || null; }
+      var prd = $("prd"); prd.textContent = "";
+      if (res[2] && res[2].sections) res[2].sections.forEach(function (s) { renderMarkdown(prd, s); });
+      else prd.textContent = "Could not load PRD.md.";
+      var first = flags.findIndex(function (f) { var e = state.labels[String(f.n)]; return !(e && e.label); });
+      var saved = NaN;
+      try { saved = parseInt(sessionStorage.getItem(LS_KEY + "-idx"), 10); } catch (e) { /* ignore */ }
+      idx = !isNaN(saved) ? saved : (first < 0 ? flags.length : first);
+      render();
+      // If the browser copy was newer than the server file, bring the file up to date.
+      if (chosen && chosen === local && serverUp) persist(true);
+      $("copyAll").addEventListener("click", function () { copyText(snapshot(), $("copyAllMsg")); });
+      setInterval(heartbeat, 4000);
+    }).catch(function () {
+      setServer(false);
+      $("stage").textContent = "Could not load the flags. Start the server with: npm run label";
+    });
+  }
+  start();
+})();
+</script>
+</body>
+</html>
