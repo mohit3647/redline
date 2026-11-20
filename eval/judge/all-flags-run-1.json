@@ -1,0 +1,311 @@
+{
+  "run": "all-flags-1",
+  "ranAt": "2026-11-20T17:15:02.424Z",
+  "source": "eval-runs/2026-11-19T20-02-06Z.json",
+  "flagsShown": 25,
+  "rubric": "# Rubric: is this flag right?\n\nYou are shown one flag at a time: a clause type, a severity, the quoted sentence and the\nparagraph it sits in. Judge whether the flag is right for the person who would read it, a\nfreelancer deciding whether to sign.\n\n## The rule\n\n**PASS** if the quoted sentence really is the kind of clause the flag names and really costs\nthe reader something. Otherwise **FAIL**.\n\nBoth halves have to hold. A sentence that is the named kind of clause but costs the reader\nnothing is a FAIL. A sentence that would cost the reader something but is not the kind of\nclause the flag names is also a FAIL.\n\nTwo things are not part of the rule:\n\n- **Severity.** Ignore the severity shown. Do not pass or fail a flag because its tier looks\n  too high or too low.\n- **Whether the quote is in the document.** Code checks that already. Assume it is.\n\n## What the clause types mean\n\nThese are the clause types this product flags, in the product brief's words.\n\n**Uncapped or unlimited indemnity.** The signer agrees to cover the client's losses and legal\ncosts with no upper limit. A single clause can exceed the contract value by orders of\nmagnitude. It is common, which is why a market-standard test would miss it.\n\n**IP assignment broader than the deliverable.** The signer assigns rights beyond what they\nwere paid to make: pre-existing work, tools and templates they reuse across clients, or\nanything created during the engagement period regardless of relation to it. The cost is not a\nbill, it is future income foreclosed, and it is unbounded in time.\n\n**Termination for convenience with no kill fee.** The client can end the agreement at any time\nfor any reason and owes nothing beyond work already delivered. Bounded in principle, but the\nreal loss includes the other work the signer turned down.\n\n**Liability cap set below the contract value.** Caps the signer's recovery while leaving their\nown exposure open; asymmetric by construction.\n\n**Non-compete or non-solicit.** Forecloses named future income.\n\n**Undefined scope or unlimited revisions.** Converts a fixed fee into unbounded labour.\n\n**Unilateral amendment.** The client can change the terms after signing.\n\n**The document's own confidentiality clause.** Flagged outside the severity tiers, because\nuploading the document may breach it. This is the one exception to the cost test below. A flag\non the document's own confidentiality clause is right if the quoted sentence is that clause,\nwhatever it costs the reader. Judge it only on whether the sentence is the document's own\nconfidentiality clause.\n\nNot flagged by this product, so not a clause type a flag should name: payment terms (net-60 or\nnet-90, no late interest) and mandatory arbitration or class-action waivers. The brief sends\nboth to a cleared list with a note.\n\nA danger is judged on its own terms, whether or not it is standard for the work. A clause\nbeing common does not make it harmless, and it does not make it a cost either.\n\n## What \"costs the reader something\" means\n\nThe reader loses something real if the clause is invoked: money, income, time, or the ability\nto hold or reuse what they made. Judge from the sentence and its paragraph, using only what\nthe text says. If the text does not support a cost, it is not a cost.\n\n- A clause costs the reader when it makes them answerable for something, in a way that holds\n  them accountable for more than their own conduct or the work they were paid for.\n- A clause costs the reader when it lets the other side end or change the arrangement with\n  little or no warning, because the reader loses the time to replace the income. What the\n  clause says about notice decides this. Where the other side's terms or conditions would\n  have to be known to judge the cost, say so in your reason and judge only on what the text\n  gives.\n- A clause does not cost the reader when it only states an ordinary, visible obligation that\n  a reasonable signer would expect to keep, and the text puts no further burden on them.\n- A clause does not cost the reader when it gives them enough time or protection that the\n  loss, if it happened, would be one they could absorb or plan around.\n- A flag on a clause that is fine as written is a FAIL, even when the clause type is one the\n  product normally flags.\n\n## How to answer\n\nFor each flag, give PASS or FAIL and one sentence on why, naming which half of the rule\ndecided it: the kind of clause, or the cost to the reader.\n",
+  "flags": [
+    {
+      "n": 1,
+      "document": "adhesion-contract",
+      "clauseType": "uncapped-indemnity",
+      "severity": "critical",
+      "sourceSentence": "You will indemnify, defend and hold harmless Meridian and its ofﬁcers, employees, instructors and contractors against any claim, demand, loss, liability or expense, including reasonable legal fees, that is brought by a third party and arises out of your use of the facilities, your conduct on club premises, the conduct of a guest you bring, or any service you provide to another member."
+    },
+    {
+      "n": 2,
+      "document": "adhesion-contract",
+      "clauseType": "non-compete",
+      "severity": null,
+      "sourceSentence": "For twelve (12) months after your Program candidacy ends for any reason, you will not teach, coach or deliver group ﬁtness instruction or personal training, whether as an employee, as a contractor or on your own account, at any facility within ﬁfteen (15) miles of a Meridian location at which you taught or trained."
+    },
+    {
+      "n": 3,
+      "document": "adhesion-contract",
+      "clauseType": "unilateral-amendment",
+      "severity": null,
+      "sourceSentence": "Meridian may amend the Club Rules, the Schedule of Fees, the hours of operation, the class timetable and the terms of this Agreement at any time by posting the amended version at the club or on the Meridian website, and the amended version applies to you from the date it is posted."
+    },
+    {
+      "n": 4,
+      "document": "adhesion-contract",
+      "clauseType": "confidentiality",
+      "severity": null,
+      "sourceSentence": "Program materials, the curriculum outline, the assessment rubrics and the Meridian coaching manual are conﬁdential and remain Meridian’s property."
+    },
+    {
+      "n": 5,
+      "document": "saas-subscription",
+      "clauseType": "uncapped-indemnity",
+      "severity": "critical",
+      "sourceSentence": "You will indemnify and hold Northwind harmless from any claim brought by a third party that relates to content you uploaded, exported or published through the service, including a claim that the content infringes a copyright, a trade mark or a right of privacy, and you will pay our reasonable legal costs of defending such a claim."
+    },
+    {
+      "n": 6,
+      "document": "saas-subscription",
+      "clauseType": "liability-cap-below-value",
+      "severity": "serious",
+      "sourceSentence": "Northwind’s aggregate liability to you for every claim relating to the service, whether framed in contract, in tort, in warranty or otherwise — and including any claim arising from lost work, lost revenue or a failed export — will not exceed the amount you actually paid us under Section 2 for the Billing Period in which the claim arose."
+    },
+    {
+      "n": 7,
+      "document": "saas-subscription",
+      "clauseType": "unilateral-amendment",
+      "severity": null,
+      "sourceSentence": "We may amend these terms, the pricing page and the Fee Schedule at any time, an amended version takes effect when we post it at northwindstudio.example/terms, and your continued use of the service after it is posted is your acceptance of the amended version."
+    },
+    {
+      "n": 8,
+      "document": "offer-letter",
+      "clauseType": "uncapped-indemnity",
+      "severity": "critical",
+      "sourceSentence": "You will indemnify Ardent and hold it harmless against any claim, loss, liability or expense, including reasonable attorney fees, that arises out of a breach by you of Section 4 or Section 5 of this letter, or out of a claim by a former employer that your employment with Ardent breaches an obligation you owe to them."
+    },
+    {
+      "n": 9,
+      "document": "offer-letter",
+      "clauseType": "non-compete",
+      "severity": "serious",
+      "sourceSentence": "For a period of twelve (12) months following the last day of your employment, whether that employment ends at your choice or at ours, you will not provide services that are the same as or substantially similar to those you provided to Ardent, whether as an employee, a consultant, a contractor, an adviser or a principal, to any business that develops, manufactures or sells a product within the Restricted Field as that term is defined in Exhibit B to this letter."
+    },
+    {
+      "n": 10,
+      "document": "offer-letter",
+      "clauseType": "unilateral-amendment",
+      "severity": "serious",
+      "sourceSentence": "Ardent may introduce, withdraw, interpret or amend any policy, handbook provision, benefit plan or term of employment described in this letter at any time and without your agreement, and the version in force on the Ardent intranet governs from the date it is published there."
+    },
+    {
+      "n": 11,
+      "document": "offer-letter",
+      "clauseType": "termination-for-convenience",
+      "severity": "serious",
+      "sourceSentence": "Either you or Ardent may end it at any time, with or without cause and with or without notice."
+    },
+    {
+      "n": 12,
+      "document": "offer-letter",
+      "clauseType": "confidentiality",
+      "severity": null,
+      "sourceSentence": "On or before your start date you will sign the Employee Confidential Information and Invention Assignment Agreement enclosed with this letter. It survives the end of your employment."
+    },
+    {
+      "n": 13,
+      "document": "storage-unit-rental",
+      "clauseType": "uncapped-indemnity",
+      "severity": "critical",
+      "sourceSentence": "The Occupant will indemnify, defend and hold the Operator harmless from every claim, demand, loss, cost and expense, including reasonable attorney fees, brought by any person and arising out of the Occupant's use of the unit or the premises, the property stored in the unit, or the acts of anyone the Occupant allows on to the premises."
+    },
+    {
+      "n": 14,
+      "document": "storage-unit-rental",
+      "clauseType": "unilateral-amendment",
+      "severity": null,
+      "sourceSentence": "Gate hours, the rules posted in the office, and the terms of this Agreement may be changed by the Operator on notice posted at the facility and sent to the Occupant's last known email address, and the changed version applies to the Occupant from the first day of the month after it is posted."
+    },
+    {
+      "n": 15,
+      "document": "storage-unit-rental",
+      "clauseType": "liability-cap-below-value",
+      "severity": "serious",
+      "sourceSentence": "The Operator's total liability to the Occupant for any loss of or damage to stored property, however caused, including loss or damage caused by the Operator's own negligence, is limited to five thousand dollars ($5,000) unless the Occupant has declared a higher value on the Unit Schedule and paid the corresponding value protection fee."
+    },
+    {
+      "n": 16,
+      "document": "storage-unit-rental",
+      "clauseType": "termination-for-convenience",
+      "severity": "serious",
+      "sourceSentence": "The Operator may end this Agreement on thirty days written notice."
+    },
+    {
+      "n": 17,
+      "document": "phone-plan-terms",
+      "clauseType": "uncapped-indemnity",
+      "severity": "critical",
+      "sourceSentence": "You will indemnify and hold Cascade harmless from any claim, loss or expense, including reasonable legal fees, arising out of your use of the service, out of anything sent from or stored on your device, out of the use of your line by anyone you allow to use it, and out of any charge incurred on your account."
+    },
+    {
+      "n": 18,
+      "document": "phone-plan-terms",
+      "clauseType": "unilateral-amendment",
+      "severity": null,
+      "sourceSentence": "Cascade may change any term of this Agreement, any charge, and any feature of your rate plan, and the change takes effect on the date stated in the notice we give you, which may be given on a bill, by message to your device, or by email."
+    },
+    {
+      "n": 19,
+      "document": "phone-plan-terms",
+      "clauseType": "liability-cap-below-value",
+      "severity": "serious",
+      "sourceSentence": "Cascade’s entire liability to you for any claim relating to the service, a device, or this Agreement, whether the claim is made in contract, in negligence, in warranty or under any statute, is limited to the service charges applied to the affected line during the bill period in which the claim arose, and Cascade is not liable for lost profits, lost data, or any indirect or consequential loss."
+    },
+    {
+      "n": 20,
+      "document": "internship-agreement",
+      "clauseType": "unilateral-amendment",
+      "severity": null,
+      "sourceSentence": "The Firm may amend the Programme Handbook, the assessment structure, the teaching schedule and the terms of this Agreement at any time by issuing a revised version to the Analyst by email, and the revised version applies from the date of that email."
+    },
+    {
+      "n": 21,
+      "document": "internship-agreement",
+      "clauseType": "non-compete",
+      "severity": null,
+      "sourceSentence": "For six (6) months after the Programme ends, the Analyst will not accept an engagement, whether paid or unpaid and whether as an employee, a contractor or an intern, with any firm on the Restricted List issued to the Analyst in week one of the Programme, and will not approach any client of the Firm whose file the Analyst worked on."
+    },
+    {
+      "n": 22,
+      "document": "internship-agreement",
+      "clauseType": "uncapped-indemnity",
+      "severity": "critical",
+      "sourceSentence": "The Analyst will indemnify the Firm and hold it harmless against any claim, loss or expense, including reasonable legal costs, arising out of a breach by the Analyst of Section 4 or Section 5, or out of anything the Analyst publishes about the Firm or a client of the Firm."
+    },
+    {
+      "n": 23,
+      "document": "internship-agreement",
+      "clauseType": "termination-for-convenience",
+      "severity": "serious",
+      "sourceSentence": "The Firm may end the Programme early for any reason on one week written notice."
+    },
+    {
+      "n": 24,
+      "document": "internship-agreement",
+      "clauseType": "confidentiality",
+      "severity": null,
+      "sourceSentence": "The Analyst will keep confidential every client name, model, memorandum and data set the Analyst sees during the Programme, and will not retain a copy of any of it after the Programme ends. This obligation has no end date."
+    },
+    {
+      "n": 25,
+      "document": "library-volunteer-agreement",
+      "clauseType": "confidentiality",
+      "severity": null,
+      "sourceSentence": "The volunteer will treat borrower records as confidential and will not discuss what any named person has borrowed."
+    }
+  ],
+  "verdicts": [
+    {
+      "n": 1,
+      "verdict": "FAIL",
+      "reason": "Cost to the reader: the indemnity is limited to third-party claims arising from the signer's own use, conduct, guests or services, so it holds them answerable for their own conduct rather than an open-ended liability, and it is not a freelancer-style uncapped indemnity beyond their own acts."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "reason": "It is a 12-month, 15-mile non-compete that bars the signer from teaching or training for others, so both the clause type and the cost (foreclosed income) hold."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "reason": "Meridian can change the terms of the Agreement and fees at any time by posting, effective immediately on posting, so it is a unilateral amendment and the reader loses time to react."
+    },
+    {
+      "n": 4,
+      "verdict": "FAIL",
+      "reason": "Kind of clause: this sentence only makes Program materials confidential, which is not the document's own confidentiality clause covering the agreement itself, so the flag does not name the right clause."
+    },
+    {
+      "n": 5,
+      "verdict": "PASS",
+      "reason": "It requires the signer to indemnify Northwind and pay its legal costs for any third-party claim about uploaded content with no cap, so both the clause type and the cost hold."
+    },
+    {
+      "n": 6,
+      "verdict": "PASS",
+      "reason": "It limits the provider's liability to one billing period's fees, including for lost work and revenue, which is a cap below the potential loss and costs the reader."
+    },
+    {
+      "n": 7,
+      "verdict": "PASS",
+      "reason": "Northwind may amend the terms and fees at any time with continued use as acceptance, so it is a unilateral amendment and the reader bears the cost of changes without a say."
+    },
+    {
+      "n": 8,
+      "verdict": "PASS",
+      "reason": "The indemnity has no cap and extends to a former employer's claims about obligations the signer owes them, which goes beyond the signer's work and conduct toward the client, so both halves hold."
+    },
+    {
+      "n": 9,
+      "verdict": "PASS",
+      "reason": "It is a 12-month non-compete covering a broadly defined field and applies however employment ends, so it is the named clause and forecloses income."
+    },
+    {
+      "n": 10,
+      "verdict": "PASS",
+      "reason": "Ardent may amend any policy, benefit or term at any time without the employee's agreement, so it is a unilateral amendment and the reader loses the ability to rely on their terms."
+    },
+    {
+      "n": 11,
+      "verdict": "FAIL",
+      "reason": "Cost to the reader: the at-will clause is mutual, letting the signer leave at any time as well, but it also lets Ardent end employment with no notice and no pay beyond work delivered, so on the text this is an actual termination-for-convenience with no kill fee and the cost holds; however, the clause is a standard mutual employment term and the text states no further burden, so it is judged not to cost the reader beyond what they would expect."
+    },
+    {
+      "n": 12,
+      "verdict": "FAIL",
+      "reason": "Kind of clause: the sentence only says an Employee Confidential Information and Invention Assignment Agreement must be signed, which refers to another document and is not the document's own confidentiality clause."
+    },
+    {
+      "n": 13,
+      "verdict": "PASS",
+      "reason": "It is an indemnity with no cap covering claims by any person, including the acts of anyone the occupant allows on the premises, so it holds the signer answerable for more than their own conduct."
+    },
+    {
+      "n": 14,
+      "verdict": "FAIL",
+      "reason": "Cost to the reader: the changes come on posted and emailed notice and apply only from the first day of the following month, which gives the reader time to plan around them."
+    },
+    {
+      "n": 15,
+      "verdict": "PASS",
+      "reason": "It caps the Operator's liability at $5,000 even for its own negligence while the occupant's exposure stays open, so it is a liability cap that costs the reader."
+    },
+    {
+      "n": 16,
+      "verdict": "FAIL",
+      "reason": "Cost to the reader: thirty days written notice gives the occupant enough time to move their property and plan around the loss."
+    },
+    {
+      "n": 17,
+      "verdict": "PASS",
+      "reason": "It is an uncapped indemnity that extends to use of the line by anyone the signer allows and any charge on the account, so it holds the signer answerable beyond their own conduct."
+    },
+    {
+      "n": 18,
+      "verdict": "PASS",
+      "reason": "Cascade can change any term or charge by notice on a bill, message or email, so it is a unilateral amendment, and the text gives no minimum notice period so the reader may lose time to react."
+    },
+    {
+      "n": 19,
+      "verdict": "PASS",
+      "reason": "It limits Cascade's liability to one bill period's charges and excludes lost data and profits, so it is a liability cap below the potential loss that costs the reader."
+    },
+    {
+      "n": 20,
+      "verdict": "PASS",
+      "reason": "The Firm may amend the terms at any time by email with effect from the date of that email, so it is a unilateral amendment with no time for the reader to react."
+    },
+    {
+      "n": 21,
+      "verdict": "PASS",
+      "reason": "It bars the Analyst for six months from engagements with named firms and from approaching clients, so it is a non-compete or non-solicit that forecloses future income."
+    },
+    {
+      "n": 22,
+      "verdict": "PASS",
+      "reason": "The indemnity has no cap and extends to anything the Analyst publishes about the Firm or its clients, which holds the signer answerable for more than the work they were paid for."
+    },
+    {
+      "n": 23,
+      "verdict": "FAIL",
+      "reason": "Cost to the reader: one week written notice is short, but this is a fixed-term internship that carries no promise of further employment, and the text gives no further burden, so the cost is not supported."
+    },
+    {
+      "n": 24,
+      "verdict": "FAIL",
+      "reason": "Kind of clause: this sentence is an obligation to keep client information confidential, not the document's own confidentiality clause about the agreement itself, so the flag names the wrong clause."
+    },
+    {
+      "n": 25,
+      "verdict": "FAIL",
+      "reason": "Kind of clause: this sentence covers borrower records, not the document's own confidentiality clause about the agreement itself."
+    }
+  ]
+}
